@@ -91,7 +91,7 @@ ORDER BY skill_id, month_start_date, job_title_short;
 
 SELECT 'Skills demand mart table created successfully.' AS info;
 
-SELECT 'Skill Dimension', COUNT(*) FROM skills_mart.dim_skills
+SELECT 'Skill Dimension', COUNT(*) AS count FROM skills_mart.dim_skills
 UNION ALL
 SELECT 'Date Month Dimension', COUNT(*) FROM skills_mart.dim_date_month
 UNION ALL
