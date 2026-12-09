@@ -37,13 +37,13 @@ FROM read_csv('https://storage.googleapis.com/sql_de/skills_job_dim.csv', AUTO_D
 
 SELECT 'Data loaded into data warehouse tables successfully.' AS info;
 
-SELECT 'Company Dim' AS table_name, COUNT(*) AS count FROM company_dim
+SELECT 'Company Dimension' AS table_name, COUNT(*) AS count FROM company_dim
 UNION ALL
-SELECT 'Skills Dim', COUNT(*) FROM skills_dim
+SELECT 'Skills Dimension', COUNT(*) FROM skills_dim
 UNION ALL
 SELECT 'Job Postings Fact', COUNT(*) FROM job_postings_fact
 UNION ALL
-SELECT 'Skills Job Dim', COUNT(*) FROM skills_job_dim;
+SELECT 'Skills Job Dimension', COUNT(*) FROM skills_job_dim;
 
 SELECT 'Sample data from company_dim table:' AS info;
 SELECT * FROM company_dim LIMIT 5;

@@ -50,7 +50,7 @@ GROUP BY ALL;
 
 SELECT 'Flat mart table created successfully.' AS info;
 
-SELECT 'Flat Mart - Job Postings' AS table_name, COUNT(*) AS count FROM flat_mart.job_postings;
+SELECT 'Job Postings' AS table_name, COUNT(*) AS count FROM flat_mart.job_postings;
 
 SELECT 'Sample data from flat_mart.job_postings table:' AS info;
 SELECT * FROM flat_mart.job_postings LIMIT 5;
