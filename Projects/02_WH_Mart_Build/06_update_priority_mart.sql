@@ -63,6 +63,8 @@ WHEN NOT MATCHED THEN
 WHEN NOT MATCHED BY SOURCE THEN
     DELETE;
 
+SELECT 'Priority roles mart table updates successfully.' AS info;
+
 SELECT 'Sample data from priority_mart.priority_roles table:' AS info;
 SELECT * FROM priority_mart.priority_roles;
 

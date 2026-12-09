@@ -59,6 +59,8 @@ INNER JOIN
     priority_mart.priority_roles AS r
     ON jpf.job_title_short = r.role_name;
 
+SELECT 'Priority roles mart table created successfully.' AS info;
+
 SELECT 'Priority Roles Dimension' AS table_name, COUNT(*) AS count FROM priority_mart.priority_roles
 UNION ALL
 SELECT 'Priority Jobs Snapshot', COUNT(*) FROM priority_mart.priority_jobs_snapshot;
