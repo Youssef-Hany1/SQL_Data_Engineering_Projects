@@ -44,7 +44,7 @@ CREATE TABLE skills_job_dim (
     FOREIGN KEY (job_id) REFERENCES job_postings_fact(job_id)
 );
 
-SELECT 'Data warehouse tables created successfully.' AS message;
+SELECT 'Data warehouse tables created successfully.' AS info;
 
 SELECT table_name
 FROM information_schema.tables
