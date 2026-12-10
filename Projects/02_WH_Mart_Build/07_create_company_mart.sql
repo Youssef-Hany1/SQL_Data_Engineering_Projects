@@ -35,30 +35,18 @@ CREATE TABLE company_mart.dim_location (
 
 SELECT 'Loading data into company_mart.dim_location table...' AS info;
 INSERT INTO company_mart.dim_location (location_id, job_country, job_location)
-WITH distinct_locations AS (
-    SELECT DISTINCT 
+SELECT
+    ROW_NUMBER() OVER (ORDER BY job_country, job_location) AS location_id,
+    job_country,
+    job_location
+FROM (
+    SELECT DISTINCT
         job_country,
         job_location
     FROM job_postings_fact
     WHERE job_country IS NOT NULL
-        AND job_location IS NOT NULL
-),
-numbered_locations AS (
-    SELECT 
-        t1.job_country,
-        t1.job_location,
-        COUNT(t2.job_country) + 1 AS location_id
-    FROM distinct_locations t1
-    LEFT JOIN distinct_locations t2 
-        ON (t2.job_country < t1.job_country) 
-        OR (t2.job_country = t1.job_country AND t2.job_location < t1.job_location)
-    GROUP BY t1.job_country, t1.job_location
+      AND job_location IS NOT NULL
 )
-SELECT 
-    location_id,
-    job_country,
-    job_location
-FROM numbered_locations
 ORDER BY job_country, job_location;
 
 CREATE TABLE company_mart.bridge_company_location (
@@ -115,24 +103,14 @@ CREATE TABLE company_mart.dim_job_title (
 
 SELECT 'Loading data into company_mart.dim_job_title table...' AS info;
 INSERT INTO company_mart.dim_job_title (job_title_id, job_title)
-WITH distinct_titles AS (
+SELECT
+    ROW_NUMBER() OVER (ORDER BY job_title) AS job_title_id,
+    job_title
+FROM (
     SELECT DISTINCT job_title
     FROM job_postings_fact
     WHERE job_title IS NOT NULL
-),
-numbered_titles AS (
-    SELECT 
-        t1.job_title,
-        COUNT(t2.job_title) + 1 AS job_title_id
-    FROM distinct_titles t1
-    LEFT JOIN distinct_titles t2 
-        ON t2.job_title < t1.job_title
-    GROUP BY t1.job_title
 )
-SELECT 
-    job_title_id,
-    job_title
-FROM numbered_titles
 ORDER BY job_title;
 
 CREATE TABLE company_mart.bridge_job_title (
