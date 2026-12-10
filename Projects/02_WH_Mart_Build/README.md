@@ -125,6 +125,17 @@ Company hiring trends by role, location, and month.
 
 ---
 
+## 🦆 Live Database Access (MotherDuck)
+
+You can query the pre-built Data Warehouse and analytical Data Marts (`flat_mart`, `skills_mart`, `priority_mart`, `company_mart`) directly in **MotherDuck** or the **DuckDB CLI** by running:
+
+```sql
+-- Run this snippet to attach the database
+ATTACH 'md:_share/dw_marts/775c4825-601d-4cf2-9e3e-4a317523eb31';
+```
+
+---
+
 ## 💻 Data Engineering Skills Demonstrated
 
 ### ETL Pipeline Development
